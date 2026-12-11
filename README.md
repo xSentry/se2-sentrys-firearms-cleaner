@@ -1,61 +1,75 @@
 # Sentry's Firearms Save Cleaner
 
-A Windows desktop utility for making a copy of a Space Engineers 2 world with Sentry's Firearms removed. It addresses a load failure in **Space Engineers 2 4.1.1.90** where the game tries to restore a modded gun's saved projectile definition after the Workshop mod has been disabled.
+[![GitHub Releases](https://img.shields.io/badge/Download-Windows_x64-E5B64C?style=flat-square&logo=github&logoColor=white)](https://github.com/xSentry/se2-sentrys-firearms-cleaner/releases)
+[![Steam Workshop](https://img.shields.io/badge/Steam-Workshop-496D92?style=flat-square&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=3852628651)
+[![Conventional Commits 1.0.0](https://img.shields.io/badge/Conventional_Commits-1.0.0-FE5196?style=flat-square&logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org/en/v1.0.0/)
 
-## Use the cleaner
+![Save Cleaner preview showing Firearms weapons, ammunition, and the mod entry queued for removal from a copy of the selected world](docs/media/save-cleaner.png)
 
-1. Close Space Engineers 2. Open the cleaner and choose your world under **World save**, or browse to its save folder. Use **Game folder** if the Steam installation was not detected.
-2. Select **Scan save** to preview inventory stacks, pickups, and saved projectile references. The scan includes the current world's offloaded data.
-3. Select **Create cleaned copy**. The output is a sibling world folder with `- Firearms removed` in its name. Firearms is disabled in that copy's mod list and the other mod entries are preserved.
-4. Open the copy in the game's **Load Game** menu. Check the world and inventories, save, then exit and reopen the same copy. Keep the original as the backup.
+Remove Sentry's Firearms from a **copy of a Space Engineers 2 world**. The cleaner previews the changes and addresses a load failure caused by the game's attempt to restore saved custom projectile references after the mod is disabled. [Technical report](docs/keen-bug-report.md)
 
-The utility runs locally. The original, its checkpoints, and the Steam installation are read-only to the cleaner. The output contains the current snapshot and its blobs. Its historical checkpoints stay with the original.
+## Download and run
 
-## What the scan changes
+[**Download the portable Windows x64 ZIP**](https://github.com/xSentry/se2-sentrys-firearms-cleaner/releases/download/v0.1.0/SentrysFirearmsCleaner-0.1.0.0-portable-x64.zip) · [Release notes and checksum](https://github.com/xSentry/se2-sentrys-firearms-cleaner/releases/tag/v0.1.0)
 
-- Removes inventory stacks matching the five Firearms weapons and four ammo items by definition GUID.
-- Removes identifiable standalone Firearms pickups. It preserves pickups with unresolved references for the game's own missing-mod cleanup.
-- Updates recognized lingering references to Firearms-only projectile definitions to stock definitions so the loader can finish its recovery. The scan reports these separately.
-- Preserves session metadata the reader cannot fully decode when it contains item references without a known Firearms projectile ID. The preview marks those references for the game to resolve. Unsupported layouts containing a known Firearms projectile ID stop the operation.
+The cleaner supports Windows x64 and **Space Engineers 2 build 4.1.1.90** on Steam. The save must also come from that game build. Extract the whole ZIP and keep the files together. The cleaner bundles .NET and runs without an installer.
 
-This release is limited to Windows x64, with the Steam game and save both on build **4.1.1.90**. Copies from two local saves passed [offline verification](docs/validation.md). In-game acceptance on a cleaned copy is pending.
+1. Close Space Engineers 2 and run `SentrysFirearmsCleaner.exe` from the extracted folder.
+2. Select a world under **World save** or use **Browse…**. Use **Game folder** if the Steam installation was missed.
+3. Select **Scan save**, review the changes, then select **Create cleaned copy**. The new save appears alongside the original with `- Firearms removed` in its name.
+4. Open the copy from **Load Game**. Check your world and inventories, save, then exit and reopen the same copy. Keep the original as your backup.
 
-## Build from source
+The preview release passed offline checks. Loading a cleaned copy in the game still needs confirmation. The executable is unsigned, so Windows SmartScreen may flag the download as unrecognized. [Validation results](docs/validation.md) · [Microsoft SmartScreen guidance](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 
-Requires the .NET 10 SDK, PowerShell 7, and a local Space Engineers 2 installation on build 4.1.1.90. The Windows SDK is required for MSIX packaging.
+## Cleanup coverage
+
+| Save data | Changes in the cleaned copy |
+| --- | --- |
+| Inventories | Removes known G90, SMG45, AR320, BRR800, and BRR1800 items and their ammunition, including stacks in offloaded world data. |
+| Dropped items | Removes identifiable Firearms pickups and leaves unresolved pickups for the game to handle. |
+| Saved projectile references | Replaces recognized lingering Firearms projectile references with stock definitions. The preview reports references deferred to the game. |
+| World mod list | Removes the Sentry's Firearms entry and keeps the remaining entries. |
+
+The cleaner runs locally on one selected world at a time. The copy contains the current snapshot and its blobs. Historical checkpoints stay with the original. If the cleaner finds a known Firearms projectile in an unsupported layout, it stops before writing a copy.
+
+## Develop locally
+
+Install the **.NET 10 SDK** and **PowerShell 7**. The build references `VRage.Library.dll` from a local Steam installation of Space Engineers 2 build **4.1.1.90**. The cleaner loads VRage from the installed game at runtime.
 
 ```powershell
+git clone https://github.com/xSentry/se2-sentrys-firearms-cleaner.git
+Set-Location se2-sentrys-firearms-cleaner
 $env:SE2_GAME_DIR = 'D:\SteamLibrary\steamapps\common\SpaceEngineers2\Game2'
 dotnet build SentrysFirearmsCleaner.sln
 dotnet run --project src/Cleaner.Desktop
 ```
 
-`SE2_GAME_DIR` is a build-time reference to the game installation. At runtime, the cleaner can find Steam library paths or accept an explicit folder. VRage is loaded from that installation and excluded from the shipped package.
-
-### Build the MSIX
+### Build the portable ZIP
 
 ```powershell
-./scripts/Build-Msix.ps1 -GameDirectory $env:SE2_GAME_DIR
+./scripts/Build-Portable.ps1 -GameDirectory $env:SE2_GAME_DIR
 ```
 
-The build produces a self-contained, unsigned x64 MSIX and a SHA-256 checksum in `artifacts/`. It uses .NET 10.0.16 by default and packs and unpacks the candidate with the Windows SDK's MakeAppx. The default package identity is for development. For a Microsoft Store submission, supply the reserved identity and publisher values with `-IdentityName`, `-Publisher`, and `-PublisherDisplayName`. Store review and signing are separate from this build. [Microsoft's MSIX distribution documentation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/choose-distribution-path)
+The build writes the Windows x64 ZIP and its SHA-256 checksum to `artifacts/`. It bundles .NET 10.0.16 by default and excludes the game's assemblies.
 
-### Re-run a save check
+### Verify a save fixture
 
-Use the development checker on a disposable fixture. One path runs a read-only scan. A second path writes and rescans a copy, compares the source hashes, and checks that unrelated files are byte-identical.
+Use the development checker on a disposable fixture. Pass only the source path for a read-only scan. Add a new output path to write and rescan a copy, compare source hashes, and verify that unrelated files match byte for byte.
 
 ```powershell
 dotnet run --project tools/Cleaner.Check -- 'C:\Temp\Save fixture' 'C:\Temp\Save fixture - cleaned'
 ```
 
-## Repository map
-
 | Path | Purpose |
 | --- | --- |
-| `src/Cleaner.Core` | VRage archive parsing, typed cleanup, verification, and copy output |
-| `src/Cleaner.Desktop` | WPF interface styled from the Sentry's Firearms Workshop artwork |
-| `tools/Cleaner.Check` | Read-only and copy verification command for development |
-| `packaging` | MSIX manifest and icons |
-| `docs/keen-bug-report.md` | Prepared Keen report with the reproduced loader exception |
+| [`src/Cleaner.Core`](src/Cleaner.Core) | VRB reader, cleanup rules, and copy verification |
+| [`src/Cleaner.Desktop`](src/Cleaner.Desktop) | WPF interface and world selection workflow |
+| [`tools/Cleaner.Check`](tools/Cleaner.Check) | Command-line checks for development fixtures |
+| [`scripts/Build-Portable.ps1`](scripts/Build-Portable.ps1) | Portable Windows build and checksum |
+| [`docs/validation.md`](docs/validation.md) | Offline results and in-game acceptance steps |
 
-This utility is a companion to [Sentry's Firearms](https://steamcommunity.com/sharedfiles/filedetails/?id=3852628651). It does not contain game code or assets. Drydock's public documentation served as a reference for the VRB format. The cleaner uses its own implementation and the locally installed VRage reader. [Drydock](https://github.com/MPZ-00/Drydock)
+Keep changes focused and follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/).
+
+## Credits
+
+**xSentry** maintains the cleaner and the Sentry's Firearms Workshop mod. Drydock's public documentation served as a reference for the VRB format. The cleaner uses its own implementation and the locally installed VRage reader. [Sentry's Firearms mod repository](https://github.com/xSentry/se2-sentrys-firearms) · [Drydock](https://github.com/MPZ-00/Drydock)
