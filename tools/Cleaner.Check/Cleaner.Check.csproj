@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Cleaner.Core\Cleaner.Core.csproj" />
+    <Reference Include="VRage.Library" HintPath="$(SE2_GAME_DIR)\VRage.Library.dll" Private="false" />
+  </ItemGroup>
+</Project>

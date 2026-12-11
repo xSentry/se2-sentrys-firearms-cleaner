@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>SentrysFirearms.Cleaner.Core</AssemblyName>
+    <RootNamespace>SentrysFirearms.Cleaner</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="VRage.Library" HintPath="$(SE2_GAME_DIR)\VRage.Library.dll" Private="false" />
+    <PackageReference Include="System.IO.Hashing" Version="9.0.10" />
+    <InternalsVisibleTo Include="Cleaner.Check" />
+  </ItemGroup>
+  <Target Name="CheckGameReference" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(SE2_GAME_DIR)\VRage.Library.dll')">
+    <Error Text="Set SE2_GAME_DIR to the Game2 directory of a Space Engineers 2 4.1.1.90 installation." />
+  </Target>
+</Project>

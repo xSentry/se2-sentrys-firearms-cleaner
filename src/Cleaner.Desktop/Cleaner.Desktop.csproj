@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>SentrysFirearmsCleaner</AssemblyName>
+    <RootNamespace>SentrysFirearms.Cleaner.Desktop</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('..\..\packaging\Assets\Cleaner.ico')">..\..\packaging\Assets\Cleaner.ico</ApplicationIcon>
+    <Product>Sentry's Firearms Save Cleaner</Product>
+    <Description>Creates a cleaned copy of a Space Engineers 2 save for Firearms removal.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Cleaner.Core\Cleaner.Core.csproj" />
+  </ItemGroup>
+</Project>
