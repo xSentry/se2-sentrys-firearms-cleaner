@@ -39,9 +39,6 @@ function Write-Mark {
     }
 }
 
-Write-Mark 44 (Join-Path $assetDirectory 'Square44x44Logo.png')
-Write-Mark 150 (Join-Path $assetDirectory 'Square150x150Logo.png')
-Write-Mark 50 (Join-Path $assetDirectory 'StoreLogo.png')
 $iconImage = Join-Path ([System.IO.Path]::GetTempPath()) ('firearms-icon-' + [guid]::NewGuid().ToString('N') + '.png')
 try {
     Write-Mark 256 $iconImage

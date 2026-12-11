@@ -8,8 +8,6 @@ TestResults/
 *.pfx
 *.cer
 *.snk
-*.msix
-*.msixbundle
 *.vrb
 *.dmp
 *.log

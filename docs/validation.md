@@ -12,7 +12,7 @@ The checker re-read the resulting archive chunks with the installed VRage parser
 ## Desktop and package
 
 - The WPF window rendered the Verdure scan at standard and minimum window widths. The preview showed all four result columns and the deferred session reference.
-- The cleaner builds as a self-contained Windows x64 MSIX with the .NET 10.0.16 runtime. MakeAppx packed and unpacked the unsigned candidate, and the unpacked executable passed a startup smoke test. The package uses the development identity until it is rebuilt with the Partner Center identity.
+- The self-contained Windows x64 ZIP includes .NET 10.0.16. Its checksum matched, and the executable opened from a fresh extraction. The extracted cleanup library processed a disposable copy of Firearms Test 2, rewrote 24 archives in the output, and rescanned all 479 archives with no actionable matches. The source fixture hashes matched before and after.
 
 ## Pending game acceptance
 
