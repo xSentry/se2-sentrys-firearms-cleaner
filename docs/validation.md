@@ -13,6 +13,7 @@ The checker re-read the resulting archive chunks with the installed VRage parser
 
 - The WPF window rendered the Verdure scan at standard and minimum window widths. The preview showed all four result columns and the deferred session reference.
 - The self-contained Windows x64 ZIP includes .NET 10.0.16. Its checksum matched, and the executable opened from a fresh extraction. The extracted cleanup library processed a disposable copy of Firearms Test 2, rewrote 24 archives in the output, and rescanned all 479 archives with no actionable matches. The source fixture hashes matched before and after.
+- In v0.1.1, the extracted app showed the compatibility warning and kept **Scan save** enabled when presented with a substitute executable reporting a different build. With the 4.1.1.90 VRage library and a Firearms Test 2 fixture labeled with a different build, the checker reported both warnings and verified the cleaned copy and source hashes.
 
 ## Pending game acceptance
 

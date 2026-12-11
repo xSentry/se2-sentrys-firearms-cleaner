@@ -12,7 +12,7 @@ namespace SentrysFirearms.Cleaner;
 
 public static partial class GameInstallation
 {
-    public const string SupportedVersion = "4.1.1.90";
+    public const string TestedVersion = "4.1.1.90";
     private static readonly Lock Gate = new();
     private static string? directory;
     private static bool metadataLoaded;
@@ -39,21 +39,18 @@ public static partial class GameInstallation
             .FirstOrDefault(path => File.Exists(Path.Combine(path, "SpaceEngineers2.exe")));
     }
 
-    public static string CheckVersion(string gameDirectory)
+    public static string GetVersion(string gameDirectory)
     {
         string exe = Path.Combine(gameDirectory, "SpaceEngineers2.exe");
         if (!File.Exists(exe) || !File.Exists(Path.Combine(gameDirectory, "VRage.Library.dll")))
             throw new InvalidDataException("Choose the Game2 folder of your Space Engineers 2 installation.");
-        string? version = FileVersionInfo.GetVersionInfo(exe).FileVersion;
-        if (version != SupportedVersion)
-            throw new InvalidDataException($"Game build {version ?? "unknown"} is unsupported. This release requires {SupportedVersion}.");
-        return version;
+        return FileVersionInfo.GetVersionInfo(exe).FileVersion ?? "unknown";
     }
 
     public static void Configure(string gameDirectory)
     {
         gameDirectory = Path.GetFullPath(gameDirectory);
-        CheckVersion(gameDirectory);
+        GetVersion(gameDirectory);
         lock (Gate)
         {
             if (directory is not null)

@@ -32,7 +32,10 @@
         </Border>
 
         <Grid Grid.Row="1" Margin="28,20,28,17">
-            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
             <TextBlock Text="World save" Style="{StaticResource SectionTitle}" />
             <Grid Grid.Row="1" Margin="0,8,0,0">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
@@ -47,6 +50,8 @@
                         MinHeight="30" Padding="9,3" Margin="12,0,0,0" FontSize="12" />
                 <TextBlock x:Name="GameText" VerticalAlignment="Center" Style="{StaticResource Caption}" TextWrapping="Wrap" />
             </DockPanel>
+            <TextBlock x:Name="CompatibilityWarning" Grid.Row="4" Margin="0,6,0,0" TextWrapping="Wrap"
+                       Foreground="{DynamicResource AccentBrush}" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
         </Grid>
 
         <Border Grid.Row="2" Margin="28,0,28,20" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"

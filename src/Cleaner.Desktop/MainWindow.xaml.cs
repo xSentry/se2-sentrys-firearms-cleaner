@@ -12,6 +12,7 @@ namespace SentrysFirearms.Cleaner.Desktop;
 public partial class MainWindow : Window
 {
     private string? gameDirectory;
+    private string? gameBuild;
     private string? source;
     private string? completedCopy;
     private ScanResult? scan;
@@ -88,11 +89,12 @@ public partial class MainWindow : Window
 
     private void UpdateGameText()
     {
+        gameBuild = null;
+        GameText.ToolTip = gameDirectory;
         try
         {
-            GameText.Text = gameDirectory is null ? "Choose your Space Engineers 2 installation." :
-                $"Space Engineers 2 build {GameInstallation.CheckVersion(gameDirectory)}";
-            GameText.ToolTip = gameDirectory;
+            gameBuild = gameDirectory is null ? null : GameInstallation.GetVersion(gameDirectory);
+            GameText.Text = gameBuild is null ? "Choose your Space Engineers 2 installation." : $"Space Engineers 2 build {gameBuild}";
         }
         catch (InvalidDataException ex)
         {
@@ -223,6 +225,18 @@ public partial class MainWindow : Window
 
     private void RefreshControls()
     {
+        bool untestedGame = gameBuild is not null && gameBuild != GameInstallation.TestedVersion;
+        bool untestedSave = scan?.IsTestedSaveBuild == false;
+        string? warning = (untestedGame, untestedSave) switch
+        {
+            (true, true) => "This game build and save build have not been tested with the cleaner.",
+            (true, false) => "This game build has not been tested with the cleaner.",
+            (false, true) => "This save build has not been tested with the cleaner.",
+            _ => null
+        };
+        CompatibilityWarning.Text = warning is null ? "" : $"{warning} Tested build {GameInstallation.TestedVersion}.";
+        CompatibilityWarning.Visibility = warning is null ? Visibility.Collapsed : Visibility.Visible;
+
         bool busy = operation is not null;
         Worlds.IsEnabled = BrowseButton.IsEnabled = GameButton.IsEnabled = !busy;
         ScanButton.IsEnabled = !busy && source is not null;

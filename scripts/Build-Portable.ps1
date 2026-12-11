@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [string]$GameDirectory = $env:SE2_GAME_DIR,
-    [version]$Version = '0.1.0.0',
+    [version]$Version = '0.1.1.0',
     [string]$RuntimeVersion = '10.0.16'
 )
 
@@ -12,8 +12,9 @@ if (-not $GameDirectory -or -not (Test-Path -LiteralPath (Join-Path $GameDirecto
     throw 'Set SE2_GAME_DIR or pass -GameDirectory with the installed Space Engineers 2 Game2 folder.'
 }
 $gamePath = (Resolve-Path -LiteralPath $GameDirectory).Path
-if ((Get-Item -LiteralPath (Join-Path $gamePath 'SpaceEngineers2.exe')).VersionInfo.FileVersion -ne '4.1.1.90') {
-    throw 'Packaging requires the Space Engineers 2 4.1.1.90 reference installation.'
+$gameBuild = (Get-Item -LiteralPath (Join-Path $gamePath 'SpaceEngineers2.exe')).VersionInfo.FileVersion
+if ($gameBuild -ne '4.1.1.90') {
+    Write-Warning "Reference build $gameBuild has not been tested. Tested build 4.1.1.90."
 }
 
 $repository = Split-Path -Parent $PSScriptRoot

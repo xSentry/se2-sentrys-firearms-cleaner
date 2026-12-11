@@ -10,6 +10,6 @@
     <InternalsVisibleTo Include="Cleaner.Check" />
   </ItemGroup>
   <Target Name="CheckGameReference" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(SE2_GAME_DIR)\VRage.Library.dll')">
-    <Error Text="Set SE2_GAME_DIR to the Game2 directory of a Space Engineers 2 4.1.1.90 installation." />
+    <Error Text="Set SE2_GAME_DIR to the Game2 directory of a Space Engineers 2 installation." />
   </Target>
 </Project>

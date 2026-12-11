@@ -11,6 +11,7 @@ public sealed class ScanResult
 {
     public string Source { get; }
     public string WorldName { get; }
+    public bool IsTestedSaveBuild { get; }
     public int ArchiveCount { get; }
     public IReadOnlyList<CleanupFinding> Findings { get; }
     public int ChangedFiles => Replacements.Count;
@@ -19,11 +20,12 @@ public sealed class ScanResult
     internal IReadOnlyList<FileStamp> Files { get; }
     internal IReadOnlyDictionary<string, ArchiveReplacement> Replacements { get; }
 
-    internal ScanResult(string source, string worldName, int archiveCount, List<CleanupFinding> findings,
+    internal ScanResult(string source, string worldName, bool isTestedSaveBuild, int archiveCount, List<CleanupFinding> findings,
         List<FileStamp> files, Dictionary<string, ArchiveReplacement> replacements)
     {
         Source = source;
         WorldName = worldName;
+        IsTestedSaveBuild = isTestedSaveBuild;
         ArchiveCount = archiveCount;
         Findings = findings.AsReadOnly();
         Files = files.AsReadOnly();
@@ -38,6 +40,9 @@ public static class SaveCleaner
 {
     private const string MetadataName = ".container-info";
     private const string WorldArchiveName = "savegame.vrb";
+    // The two metadata fields for the tested game version, 4.1.1.90.
+    private const int TestedSaveVersion = 4_001_001;
+    private const int TestedSaveBuild = 90;
     public static string DefaultSaveDirectory => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SpaceEngineers2", "AppData", "SaveGames");
 
@@ -73,8 +78,8 @@ public static class SaveCleaner
         source = Path.GetFullPath(source);
         var metadata = ReadMetadata(source);
         var meta = metadata["$Value"]?["Meta"] ?? throw new InvalidDataException("The selected folder has no save metadata.");
-        if (meta["GameVersion"]?.GetValue<int>() != 4001001 || meta["GameBuildNumber"]?.GetValue<int>() != 90)
-            throw new InvalidDataException($"This release supports saves written by Space Engineers 2 {GameInstallation.SupportedVersion}.");
+        bool isTestedSaveBuild = meta["GameVersion"] is JsonValue version && version.TryGetValue(out int gameVersion) && gameVersion == TestedSaveVersion
+            && meta["GameBuildNumber"] is JsonValue build && build.TryGetValue(out int gameBuild) && gameBuild == TestedSaveBuild;
         string world = meta["DisplayName"]?.GetValue<string>() ?? Path.GetFileName(source);
         var files = Snapshot(source);
         if (!files.Any(file => file.RelativePath.Equals(WorldArchiveName, StringComparison.OrdinalIgnoreCase)))
@@ -119,7 +124,7 @@ public static class SaveCleaner
         }
         EnsureUnchanged(source, files);
         progress?.Report(new CleanupProgress("Scan complete", candidates.Length, candidates.Length));
-        return new ScanResult(source, world, archiveCount, findings, files, replacements);
+        return new ScanResult(source, world, isTestedSaveBuild, archiveCount, findings, files, replacements);
     }
 
     private static ArchiveReplacement? CleanArchive(string label, byte[] original, List<CleanupFinding> findings,
