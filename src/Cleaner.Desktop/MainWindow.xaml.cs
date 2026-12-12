@@ -225,7 +225,7 @@ public partial class MainWindow : Window
 
     private void RefreshControls()
     {
-        bool untestedGame = gameBuild is not null && gameBuild != GameInstallation.TestedVersion;
+        bool untestedGame = gameBuild is not null && !GameInstallation.IsTestedVersion(gameBuild);
         bool untestedSave = scan?.IsTestedSaveBuild == false;
         string? warning = (untestedGame, untestedSave) switch
         {
@@ -234,7 +234,7 @@ public partial class MainWindow : Window
             (false, true) => "This save build has not been tested with the cleaner.",
             _ => null
         };
-        CompatibilityWarning.Text = warning is null ? "" : $"{warning} Tested build {GameInstallation.TestedVersion}.";
+        CompatibilityWarning.Text = warning is null ? "" : $"{warning} Tested builds {GameInstallation.TestedBuilds}.";
         CompatibilityWarning.Visibility = warning is null ? Visibility.Collapsed : Visibility.Visible;
 
         bool busy = operation is not null;

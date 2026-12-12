@@ -1,5 +1,19 @@
 # Validation
 
+## v0.2.0
+
+The cleaner was built and run with Space Engineers 2 **4.1.1.97**. The catalog covers all 11 item and five hitscan projectile definitions in the Firearms source at `fdf9c93`.
+
+| Fixture | Offline result |
+| --- | --- |
+| Welcome To Verdure 2 (4.1.1.97) | Rescanned 523 archives after rewriting two. Removed the mod entry, two inventory items, 17 AR320 magazines, one SMG45 magazine and 19 BRR ammo boxes. One deferred session metadata notice remains. |
+| Firearms Test 2 (4.1.1.90) | Rescanned 479 archives after rewriting 24. The counts matched the previous run below. |
+| Synthetic SR500 fixture | Substituted SR500 IDs for existing item, magazine and projectile IDs in 23 Firearms Test 2 archives. The packaged library removed six inventory items, five pickups and 97 magazines, replaced three projectile references and rescanned with no findings. |
+
+All three checks verified the original file hashes and unchanged files in the copies. The portable ZIP passed SHA-256 verification. The SR500 fixture tests serialized references only. In-game loading remains unverified.
+
+## Earlier offline checks
+
 Game and reference SDK build **4.1.1.90**. Local saves and their cleaned copies are outside version control.
 
 | Fixture | Offline result |
@@ -17,7 +31,7 @@ The checker re-read the resulting archive chunks with the installed VRage parser
 
 ## Pending game acceptance
 
-1. Load a cleaned copy in game build 4.1.1.90 with Firearms disabled in its mod list.
+1. Load a cleaned copy in game build 4.1.1.97 with Firearms disabled in its mod list.
 2. Check that the world opens and that unrelated inventory, grids, and progression are present.
 3. Save, exit the game, and reload that copy. For the encounter fixture, revisit an area whose inventory was offloaded and confirm the area initializes.
 

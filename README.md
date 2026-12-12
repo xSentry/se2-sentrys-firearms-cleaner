@@ -10,9 +10,9 @@ Remove Sentry's Firearms from a **copy of a Space Engineers 2 world**. The clean
 
 ## Download and run
 
-[**Download the portable Windows x64 ZIP**](https://github.com/xSentry/se2-sentrys-firearms-cleaner/releases/download/v0.1.1/SentrysFirearmsCleaner-0.1.1.0-portable-x64.zip) · [Release notes and checksum](https://github.com/xSentry/se2-sentrys-firearms-cleaner/releases/tag/v0.1.1)
+[**Download the portable Windows x64 ZIP**](https://github.com/xSentry/se2-sentrys-firearms-cleaner/releases/download/v0.2.0/SentrysFirearmsCleaner-0.2.0.0-portable-x64.zip) · [Release notes and checksum](https://github.com/xSentry/se2-sentrys-firearms-cleaner/releases/tag/v0.2.0)
 
-The cleaner runs on Windows x64 with Space Engineers 2 installed. Offline tests used game and save build **4.1.1.90**. The app warns about untested builds and still attempts cleanup if it can read the save. Extract the whole ZIP and keep the files together. The cleaner bundles .NET and runs without an installer.
+The cleaner runs on Windows x64 with Space Engineers 2 installed. Offline tests used builds **4.1.1.90** and **4.1.1.97**. The app warns about untested builds and still attempts cleanup if it can read the save. Extract the whole ZIP and keep the files together. The cleaner bundles .NET and runs without an installer.
 
 1. Close Space Engineers 2 and run `SentrysFirearmsCleaner.exe` from the extracted folder.
 2. Select a world under **World save** or use **Browse…**. Use **Game folder** if the Steam installation was missed.
@@ -25,7 +25,7 @@ The preview release passed offline checks. Loading a cleaned copy in the game st
 
 | Save data | Changes in the cleaned copy |
 | --- | --- |
-| Inventories | Removes known G90, SMG45, AR320, BRR800, and BRR1800 items and their ammunition, including stacks in offloaded world data. |
+| Inventories | Removes known G90, SMG45, AR320, SR500, BRR800, and BRR1800 items and their ammunition, including stacks in offloaded world data. |
 | Dropped items | Removes identifiable Firearms pickups and leaves unresolved pickups for the game to handle. |
 | Saved projectile references | Replaces recognized lingering Firearms projectile references with stock definitions. The preview reports references deferred to the game. |
 | World mod list | Removes the Sentry's Firearms entry and keeps the remaining entries. |
@@ -34,7 +34,7 @@ The cleaner runs locally on one selected world at a time. The copy contains the 
 
 ## Develop locally
 
-Install the **.NET 10 SDK** and **PowerShell 7**. The build references `VRage.Library.dll` from a local Steam installation of Space Engineers 2. Build **4.1.1.90** is the tested reference. The cleaner loads VRage from the installed game at runtime.
+Install the **.NET 10 SDK** and **PowerShell 7**. The build references `VRage.Library.dll` from a local Steam installation of Space Engineers 2. Build **4.1.1.97** is the tested reference. The cleaner loads VRage from the installed game at runtime.
 
 ```powershell
 git clone https://github.com/xSentry/se2-sentrys-firearms-cleaner.git

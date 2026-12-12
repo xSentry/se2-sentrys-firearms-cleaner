@@ -40,9 +40,6 @@ public static class SaveCleaner
 {
     private const string MetadataName = ".container-info";
     private const string WorldArchiveName = "savegame.vrb";
-    // The two metadata fields for the tested game version, 4.1.1.90.
-    private const int TestedSaveVersion = 4_001_001;
-    private const int TestedSaveBuild = 90;
     public static string DefaultSaveDirectory => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SpaceEngineers2", "AppData", "SaveGames");
 
@@ -78,8 +75,9 @@ public static class SaveCleaner
         source = Path.GetFullPath(source);
         var metadata = ReadMetadata(source);
         var meta = metadata["$Value"]?["Meta"] ?? throw new InvalidDataException("The selected folder has no save metadata.");
-        bool isTestedSaveBuild = meta["GameVersion"] is JsonValue version && version.TryGetValue(out int gameVersion) && gameVersion == TestedSaveVersion
-            && meta["GameBuildNumber"] is JsonValue build && build.TryGetValue(out int gameBuild) && gameBuild == TestedSaveBuild;
+        bool isTestedSaveBuild = meta["GameVersion"] is JsonValue version && version.TryGetValue(out int gameVersion)
+            && meta["GameBuildNumber"] is JsonValue build && build.TryGetValue(out int gameBuild)
+            && GameInstallation.IsTestedSave(gameVersion, gameBuild);
         string world = meta["DisplayName"]?.GetValue<string>() ?? Path.GetFileName(source);
         var files = Snapshot(source);
         if (!files.Any(file => file.RelativePath.Equals(WorldArchiveName, StringComparison.OrdinalIgnoreCase)))

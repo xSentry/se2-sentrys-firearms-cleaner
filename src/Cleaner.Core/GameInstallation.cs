@@ -12,7 +12,14 @@ namespace SentrysFirearms.Cleaner;
 
 public static partial class GameInstallation
 {
-    public const string TestedVersion = "4.1.1.90";
+    private static readonly Version[] TestedVersions = [new(4, 1, 1, 90), new(4, 1, 1, 97)];
+    public static string TestedBuilds => string.Join(", ", TestedVersions.Select(v => v.ToString()));
+    public static bool IsTestedVersion(string version) =>
+        Version.TryParse(version, out var parsed) && TestedVersions.Contains(parsed);
+
+    internal static bool IsTestedSave(int version, int build) =>
+        TestedVersions.Any(v => v.Major * 1_000_000 + v.Minor * 1_000 + v.Build == version && v.Revision == build);
+
     private static readonly Lock Gate = new();
     private static string? directory;
     private static bool metadataLoaded;
